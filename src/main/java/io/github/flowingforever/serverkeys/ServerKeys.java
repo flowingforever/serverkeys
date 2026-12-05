@@ -7,6 +7,8 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.logging.Logger;
+
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 
 @SuppressWarnings("UnstableApiUsage")
@@ -61,6 +63,10 @@ public final class ServerKeys extends JavaPlugin {
         reloadConfig();
         conf.reload(getConfig());
 
+    }
+
+    public static Logger logger() {
+        return plugin.getLogger();
     }
 
 }

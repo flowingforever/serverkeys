@@ -37,6 +37,8 @@ public class KeyNetwork {
 		/* Send this server's specified keybindings to the
 		 client. This is delayed to make sure the client is properly
 		 connected before attempting to send any data over. */
+        ServerKeys.logger().info("Received greeting from " + player.getName() + "!");
+
         Bukkit.getScheduler().runTaskLater(ServerKeys.getPlugin(), () -> {
             for (KeyInfo info : ServerKeys.getPlugin().getConf().getKeyInfoList().values())
                 sendKeyInformation(player, info.getId(), info.getDef(), info.getName(), info.getCategory());
@@ -45,7 +47,7 @@ public class KeyNetwork {
 			 the client to load all the user-specific keybinds saved on their machine. */
 
             PacketManager.sendToClient(player, new LoadKeysPacket());
-
+            ServerKeys.logger().info("Sent keys to " + player.getName() + "!");
         }, 20);
     }
 
