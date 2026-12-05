@@ -5,6 +5,8 @@ plugins {
     id("io.freefair.lombok") version "9.8.3"
 }
 
+version = "1.6.0+26.2"
+
 repositories {
     // Add repositories to retrieve artifacts from in here.
     // You should only use this when depending on other mods because
@@ -29,7 +31,7 @@ loom {
 }
 
 tasks.processResources {
-    val version = providers.gradleProperty("mod_version")
+    val version = version
     inputs.property("version", version)
 
     filesMatching("fabric.mod.json") {
