@@ -1,6 +1,8 @@
 package io.github.flowingforever.serverkeys.network;
 
 import io.github.flowingforever.serverkeys.ServerKeys;
+import io.github.flowingforever.serverkeys.api.KeyHandshakeEvent;
+import io.github.flowingforever.serverkeys.api.KeyLoadEvent;
 import io.github.flowingforever.serverkeys.api.KeyPressEvent;
 import io.github.flowingforever.serverkeys.api.KeyReleaseEvent;
 import io.github.flowingforever.serverkeys.config.KeyInfo;
@@ -37,6 +39,7 @@ public class KeyNetwork {
 		/* Send this server's specified keybindings to the
 		 client. This is delayed to make sure the client is properly
 		 connected before attempting to send any data over. */
+        Bukkit.getPluginManager().callEvent(new KeyHandshakeEvent(player));
         ServerKeys.logger().info("Received greeting from " + player.getName() + "!");
 
         Bukkit.getScheduler().runTaskLater(ServerKeys.getPlugin(), () -> {
@@ -47,6 +50,7 @@ public class KeyNetwork {
 			 the client to load all the user-specific keybinds saved on their machine. */
 
             PacketManager.sendToClient(player, new LoadKeysPacket());
+            Bukkit.getPluginManager().callEvent(new KeyLoadEvent(player));
             ServerKeys.logger().info("Sent keys to " + player.getName() + "!");
         }, 20);
     }
