@@ -30,7 +30,7 @@ public enum ModifierKey {
         this.id = id;
         this.code = code;
         this.key = InputConstants.Type.KEYSYM.getOrCreate(code);
-        this.translationKey = "riverkeys.modifier." + name().toLowerCase();
+        this.translationKey = "serverkeys.modifier." + name().toLowerCase();
     }
 
     public static Set<ModifierKey> getFromArray(int[] modifiers) {

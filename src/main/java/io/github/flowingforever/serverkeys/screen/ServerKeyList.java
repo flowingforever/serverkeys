@@ -26,19 +26,18 @@ import java.util.Objects;
 
 public class ServerKeyList extends ContainerObjectSelectionList<ServerKeyList.Entry> {
 
-    private static final int ITEM_HEIGHT = 20;
     final ServerKeybindOptions keyBindsScreen;
     private int maxNameWidth;
 
     public ServerKeyList(ServerKeybindOptions serverKeybindOptions, Minecraft minecraft) {
         super(minecraft, serverKeybindOptions.width, serverKeybindOptions.layout.getContentHeight(), serverKeybindOptions.layout.getHeaderHeight(), 20);
         this.keyBindsScreen = serverKeybindOptions;
-        KeyMapping.Category category = null;
+        ServerKey.Category category = null;
 
         for (ServerKey serverKey : ServerKeys.getCategorySortedKeybinds()) {
             String keyCat = serverKey.getCategory();
-            if (category == null || !keyCat.equals(category.id().getPath())) {
-                category = new KeyMapping.Category(ServerKeysMod.from(keyCat.toLowerCase()));
+            if (category == null || !keyCat.equals(category.name())) {
+                category = new ServerKey.Category(keyCat);
                 this.addEntry(new CategoryEntry(category));
             }
 
@@ -76,7 +75,7 @@ public class ServerKeyList extends ContainerObjectSelectionList<ServerKeyList.En
 
         private final FocusableTextWidget categoryName;
 
-        public CategoryEntry(final KeyMapping.Category category) {
+        public CategoryEntry(final ServerKey.Category category) {
             super();
             this.categoryName = FocusableTextWidget.builder(category.label(), ServerKeyList.this.minecraft.font).alwaysShowBorder(false).backgroundFill(FocusableTextWidget.BackgroundFill.ON_FOCUS).build();
         }
@@ -102,7 +101,6 @@ public class ServerKeyList extends ContainerObjectSelectionList<ServerKeyList.En
     @Environment(EnvType.CLIENT)
     public class KeyEntry extends Entry {
         private static final Component RESET_BUTTON_TITLE = Component.translatable("controls.reset");
-        private static final int PADDING = 10;
         private final ServerKey key;
         private final Component name;
         private final Button changeButton;
@@ -139,7 +137,6 @@ public class ServerKeyList extends ContainerObjectSelectionList<ServerKeyList.En
             }
             message.append(this.key.getBoundKeyCode().getDisplayName());
             this.changeButton.setMessage(message);
-            //this.changeButton.setMessage(this.key.getTranslatedKeyMessage());
             this.resetButton.active = !this.key.isDefault();
             this.hasCollision = false;
             MutableComponent mutableComponent = Component.empty();

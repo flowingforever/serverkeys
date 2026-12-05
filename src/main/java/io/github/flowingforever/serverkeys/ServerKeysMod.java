@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ServerKeysMod implements ModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger("riverkeys");
+    public static final Logger LOGGER = LoggerFactory.getLogger("serverkeys");
 
 	@Override
 	public void onInitialize() {

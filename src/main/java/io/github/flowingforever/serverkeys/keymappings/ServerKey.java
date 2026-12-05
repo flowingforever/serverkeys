@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashSet;
@@ -74,6 +75,12 @@ public class ServerKey {
 
     public boolean same(KeyMapping binding) {
         return this.boundKeyCode.equals(binding.key);
+    }
+
+    public record Category(String name) {
+        public Component label() {
+            return Component.literal(name);
+        }
     }
 
 }
