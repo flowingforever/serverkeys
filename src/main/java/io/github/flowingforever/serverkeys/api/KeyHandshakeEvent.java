@@ -18,4 +18,6 @@ public class KeyHandshakeEvent extends PlayerEvent {
         return handlers;
     }
 
+    public static HandlerList getHandlerList() { return handlers; }
+
 }

@@ -8,7 +8,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class KeyPressEvent extends KeyEvent {
 
-    @Getter
     private static final HandlerList handlers = new HandlerList();
 
     public KeyPressEvent(Player who, NamespacedKey id, boolean registered) {
@@ -17,4 +16,6 @@ public class KeyPressEvent extends KeyEvent {
 
     @Override
     public @NotNull HandlerList getHandlers() { return handlers; }
+
+    public static HandlerList getHandlerList() { return handlers; }
 }
