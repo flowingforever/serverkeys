@@ -1,4 +1,3 @@
-# riverkeys-fabric
- arikeys fork aiming to update the mod (and possibly, plugin) to the latest versions
+# serverkeys
 
-not contributing to the original project as I only develop for fabric.
+[AriKeys](https://github.com/ASangarin/AriKeys) fork for my own uses, mainly for TrimSMP.

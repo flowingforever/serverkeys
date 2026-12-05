@@ -5,8 +5,8 @@
 	"name": "serverkeys",
 	"description": "yep yep yep!",
 	"authors": [
-		"ASangarin",
-		"riverbytheocean"
+        "riverbytheocean (maintainer)",
+		"ASangarin (original author)"
 	],
 	"contact": {
 		"homepage": "https://github.com/riverbytheocean",
@@ -17,10 +17,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-          "io.github.riverbytheocean.mods.serverkeys.ServerKeys"
+          "io.github.flowingforever.serverkeys.ServerKeysMod"
 		],
 		"client": [
-          "io.github.riverbytheocean.mods.serverkeys.ServerKeysClient"
+          "io.github.flowingforever.serverkeys.ServerKeysClient"
 		]
 	},
 	"mixins": [
@@ -28,9 +28,9 @@
 	],
     "accessWidener": "serverkeys.classtweaker",
 	"depends": {
-		"fabricloader": ">=0.15.11",
-		"minecraft": ">=1.21",
-		"java": ">=21",
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.2",
+		"java": ">=25",
 		"fabric-api": "*"
 	}
 }
