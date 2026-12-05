@@ -5,7 +5,7 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
-version = "1.0.0+26.x"
+version = "1.6.0+26.x"
 
 repositories {
     mavenCentral()
