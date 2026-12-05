@@ -1,0 +1,9 @@
+name: serverkeys
+version: '${version}'
+authors:
+  - flowingforever
+  - ASangarin
+
+main: io.github.flowingforever.serverkeys.ServerKeys
+api-version: '26.2'
+description: heyyy! haiii :3

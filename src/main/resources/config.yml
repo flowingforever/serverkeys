@@ -1,0 +1,23 @@
+# serverkeys !
+# Made by Aria Sangarin, forked by riverbytheocean!
+
+# Whether the event should be fired or not
+# if a command was configured for the key ID.
+run_event_on_command: true
+
+# bunch of examples for your pleasure
+Keys:
+  example_key:
+    Id: "myserver:mycoolkey"
+    Name: "Example Key"
+    Category: "Example Category"
+    DefaultKey: 74 # keys have an index based on SDL, since that's what Minecraft uses
+    RunCommand: "say %player%, you just pressed the example key!"
+  another_key:
+    Id: "examplekeytwo"
+    Name: "Another Key"
+    Category: "Example Category"
+    DefaultKey: 77
+    RunCommand: "!msg %player% You pressed another example key. Nice."
+  minecraft_key:
+    Id: "minecraft:swapoffhand"

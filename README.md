@@ -1,3 +1,8 @@
 # serverkeys
+The [AriKeys](https://github.com/ASangarin/AriKeys) plugin, ported over to 26.2 for my own uses.
 
-[AriKeys](https://github.com/ASangarin/AriKeys) fork for my own uses, mainly for TrimSMP.
+ ### Only supports [Paper](https://papermc.io/)!
+
+Plugins that require this need to listen to the following plugin channels (Click on them to go to their respective classes):
+- [Handshake](https://github.com/riverbytheocean/riverkeys-plugin/blob/main/src/main/java/io/github/riverbytheocean/plugins/riverkeys/network/packets/HandshakePacket.java) (riverkeys:greeting) - Allows you to get the players currently using the mod
+- [Key Press](https://github.com/riverbytheocean/riverkeys-plugin/blob/main/src/main/java/io/github/riverbytheocean/plugins/riverkeys/network/packets/KeyPressPacket.java) (riverkeys:keybind) - Get the keybind namespace and id and whether or not the player has it held down
