@@ -2,6 +2,7 @@ package io.github.flowingforever.serverkeys.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.flowingforever.serverkeys.keymappings.ServerKey;
+import io.github.flowingforever.serverkeys.keymappings.ServerKeys;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -40,16 +41,16 @@ public class ServerKeybindOptions extends OptionsSubScreen {
     }
 
     protected void addFooter() {
-        this.resetButton = Button.builder(Component.translatable("controls.resetAll"), (button) -> {
-            for(KeyMapping keyMapping : this.options.keyMappings) {
-                keyMapping.setKey(keyMapping.getDefaultKey());
+        this.resetButton = Button.builder(Component.translatable("controls.resetAll"), (_) -> {
+            for(var key : ServerKeys.getKeybinds()) {
+                key.setBoundKey(key.getKeyCode(), true);
             }
 
             this.serverKeyList.resetMappingAndUpdateButtons();
         }).build();
-        LinearLayout linearLayout = (LinearLayout)this.layout.addToFooter(LinearLayout.horizontal().spacing(8));
+        LinearLayout linearLayout = this.layout.addToFooter(LinearLayout.horizontal().spacing(8));
         linearLayout.addChild(this.resetButton);
-        linearLayout.addChild(Button.builder(CommonComponents.GUI_DONE, (button) -> this.onClose()).build());
+        linearLayout.addChild(Button.builder(CommonComponents.GUI_DONE, (_) -> this.onClose()).build());
     }
 
     protected void repositionElements() {
@@ -89,8 +90,8 @@ public class ServerKeybindOptions extends OptionsSubScreen {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
         boolean bl = false;
 
-        for(KeyMapping keyMapping : this.options.keyMappings) {
-            if (!keyMapping.isDefault()) {
+        for (var key : ServerKeys.getKeybinds()) {
+            if (!key.isDefault()) {
                 bl = true;
                 break;
             }

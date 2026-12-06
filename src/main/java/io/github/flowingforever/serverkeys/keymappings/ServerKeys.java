@@ -10,7 +10,7 @@ import java.util.*;
 
 public final class ServerKeys {
 
-    private static final Map<Identifier, ServerKey> CUSTOM_KEYS = new HashMap<>();
+    public static final Map<Identifier, ServerKey> CUSTOM_KEYS = new HashMap<>();
     private static final Set<Identifier> VANILLA_KEYS = new HashSet<>();
 
     private static final Comparator<ServerKey> CATEGORY_COMPARATOR = new KeyCategoryComparator(),
